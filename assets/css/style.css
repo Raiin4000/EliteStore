@@ -1,0 +1,322 @@
+/* ==========================================================================
+   EliteStore - Tema visual PokéStore (claro, vermelho / azul / amarelo)
+   Mantém Tailwind (CDN) para layout; este arquivo define a identidade visual.
+   ========================================================================== */
+
+:root {
+    --primary: #dc2626;
+    --primary-dark: #b91c1c;
+    --secondary: #2563eb;
+    --secondary-dark: #1d4ed8;
+    --accent: #facc15;
+    --bg-body: #f1f5f9;
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+    --error-bg: #fee2e2;
+    --error-text: #991b1b;
+    --radius: 12px;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #e2e8f0; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #ffffff;
+    padding: 14px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+}
+
+.brand strong { color: var(--accent); }
+
+.brand-sub {
+    display: block;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #94a3b8;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.brand svg { transition: transform 0.3s; }
+.brand:hover svg { transform: rotate(14deg); }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nav-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.93rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-links a.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.nav-cart {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-cart {
+    background-color: var(--primary);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.nav-admin {
+    background: rgba(250, 204, 21, 0.15);
+    color: var(--accent) !important;
+    border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.nav-user {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    padding-left: 10px;
+    border-left: 1px solid #334155;
+}
+
+.nav-user .nav-balance {
+    color: var(--accent);
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.btn-nav-login { border: 1px solid #64748b; }
+
+.btn-nav-register {
+    background-color: var(--primary);
+    color: #ffffff !important;
+}
+
+.btn-nav-register:hover { background-color: var(--primary-dark) !important; }
+
+.btn-nav-logout {
+    background-color: #334155;
+    color: #fca5a5 !important;
+}
+
+/* ---------- Alertas ---------- */
+.alert {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    font-weight: 500;
+    border-left: 5px solid;
+}
+
+.alert-success {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+    border-color: #16a34a;
+}
+
+.alert-error {
+    background-color: var(--error-bg);
+    color: var(--error-text);
+    border-color: #dc2626;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    color: #ffffff;
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    box-shadow: var(--shadow);
+}
+
+.hero h1 { font-size: 2rem; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+.hero .hero-copy p { color: #fee2e2; }
+
+.hero-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.hero-art {
+    background: radial-gradient(circle, #ffffff 0%, #fee2e2 100%);
+    border-radius: var(--radius);
+    color: var(--text-main);
+}
+
+.btn-accent {
+    background: var(--accent);
+    color: #0f172a;
+}
+
+.btn-accent:hover { background: #eab308; }
+
+.btn-ghost-light {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+.btn-ghost-light:hover { background: rgba(255, 255, 255, 0.22); }
+
+/* ---------- Superfícies (cards) ---------- */
+.surface-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow);
+}
+
+.surface-elevated {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+}
+
+a.surface-card:hover,
+.surface-card.group:hover,
+article.surface-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
+}
+
+.surface-card.group, article.surface-card { transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+
+/* caixa da imagem do produto (radial claro, como no PokéStore) */
+.img-box {
+    background: radial-gradient(circle, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.artwork-img {
+    filter: drop-shadow(0 8px 12px rgba(15, 23, 42, 0.22));
+    transition: transform 0.25s ease;
+}
+
+.group:hover .artwork-img { transform: scale(1.07); }
+
+.game-item-sprite {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.25));
+    transition: transform 0.25s ease;
+}
+
+.group:hover .game-item-sprite { transform: scale(1.1); }
+
+/* ---------- Formulários ---------- */
+input[type="text"], input[type="email"], input[type="password"],
+input[type="number"], input[type="url"], select, textarea {
+    font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ---------- Gachapon ---------- */
+@keyframes gacha-shake {
+    0%, 100% { transform: rotate(0deg); }
+    15% { transform: rotate(-14deg); }
+    30% { transform: rotate(12deg); }
+    45% { transform: rotate(-10deg); }
+    60% { transform: rotate(8deg); }
+    75% { transform: rotate(-4deg); }
+}
+
+.gacha-shake {
+    animation: gacha-shake 0.7s ease-in-out infinite;
+    transform-origin: 50% 90%;
+}
+
+@keyframes gacha-pop {
+    0% { opacity: 0; transform: scale(0.6) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.gacha-pop { animation: gacha-pop 0.5s ease-out both; }
+
+.tier-raro { box-shadow: 0 0 18px rgba(56, 189, 248, 0.45); }
+.tier-epico { box-shadow: 0 0 26px rgba(217, 70, 239, 0.45); }
+
+/* ---------- Footer ---------- */
+.footer {
+    background-color: #0f172a;
+    color: #94a3b8;
+    padding: 22px 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.footer strong { color: #ffffff; }
+.footer-sub { font-size: 0.82rem; margin-top: 4px; color: #64748b; }
+
+@media (max-width: 768px) {
+    .hero { padding: 24px 20px; }
+    .hero h1 { font-size: 1.55rem; }
+    .navbar-content { justify-content: center; }
+}
